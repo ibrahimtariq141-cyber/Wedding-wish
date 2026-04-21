@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Wish for the Couple</title>
+    <style>
+        :root {
+            --bg-start: #fff5f5;
+            --bg-end: #fdfcfb;
+            --accent: #b8926a; 
+            --heart-color: rgba(255, 182, 193, 0.4);
+            --text: #4a4a4a;
+        }
+
+        body {
+            margin: 0;
+            background: linear-gradient(135deg, var(--bg-start), var(--bg-end));
+            color: var(--text);
+            font-family: 'Georgia', serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/stardust.png');
+            opacity: 0.3;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            color: var(--heart-color);
+            font-size: 20px;
+            user-select: none;
+            animation: float 10s infinite linear;
+            bottom: -50px;
+            z-index: 0;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+
+        .card {
+            text-align: center;
+            padding: 40px;
+            max-width: 450px;
+            width: 85%;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.05);
+            z-index: 2;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .names-header {
+            font-size: 0.9rem;
+            color: var(--accent);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .from-footer {
+            font-size: 0.75rem;
+            margin-top: 20px;
+            font-style: italic;
+            color: #888;
+        }
+
+        .message-box {
+            min-height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.6s ease, transform 0.6s ease;
+            direction: rtl; /* For better Urdu reading */
+        }
+
+        h2 {
+            font-size: 1.4rem;
+            line-height: 1.8;
+            font-weight: 400;
+        }
+
+        .btn {
+            margin-top: 20px;
+            background: var(--accent);
+            border: none;
+            color: white;
+            padding: 14px 35px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(184, 146, 106, 0.4);
+        }
+
+        .hidden { opacity: 0; transform: scale(0.95); }
+    </style>
+</head>
+<body>
+
+    <div id="hearts-bg"></div>
+
+    <div class="card">
+        <div class="names-header">MR USMAN & DR SIDRA TARIQ</div>
+        
+        <div id="message-container" class="message-box">
+            <h2 id="display-text">Ibrahim Tariq has sent you a special surprise.</h2>
+        </div>
+        
+        <button onclick="handleFlow()" id="main-btn" class="btn">Begin the Journey ✉️</button>
+        
+        <div class="from-footer">Presented by Ibrahim Tariq</div>
+    </div>
+
+    <script>
+        const heartsContainer = document.getElementById('hearts-bg');
+        const heartIcons = ['❤️', '💖', '✨', '🌸', '💍', '🕊️', '🥂'];
+        
+        for (let i = 0; i < 30; i++) {
+            let heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerText = heartIcons[Math.floor(Math.random() * heartIcons.length)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDelay = Math.random() * 10 + 's';
+            heart.style.fontSize = Math.random() * 20 + 15 + 'px';
+            heartsContainer.appendChild(heart);
+        }
+
+        const steps = [
+            "السلام علیکم ڈاکٹر صاحبہ! اور عثمان بھائی آپ کو بھی۔",
+            "آج ابراہیم طارق کی طرف سے آپ کے لیے 50 سپیشل باتیں...",
+            "پہلی بات: یقین نہیں آ رہا کہ میری لڑاکا بہن اب دوسرے گھر جا رہی ہے۔ 😂",
+            "سدرہ، اب امی سے میری شکایتیں کون لگائے گا؟",
+            "عثمان بھائی، اللہ آپ کو صبرِ جمیل عطا فرمائے (مذاق کر رہا ہوں!)۔",
+            "بچپن سے آج تک، آپ میری فیورٹ رہی ہیں۔",
+            "دعا ہے کہ آپ کا نیا گھر خوشیوں سے ایسے بھر جائے جیسے ایبٹ آباد کی وادی پھولوں سے۔",
+            "میری بہن اب 'ڈاکٹر سدرہ عثمان' بننے جا رہی ہے، کتنا عجیب اور اچھا لگ رہا ہے۔",
+            "عثمان بھائی، یہ جتنی معصوم دکھتی ہے، اتنی ہے نہیں! ہوشیار رہیے گا۔ 😉",
+            "لیکن سچ یہ ہے کہ سدرہ جیسا دل کسی کا نہیں، بہت خوش نصیب ہیں آپ۔",
+            "اللہ کرے آپ دونوں کی جوڑی چاند تارے کی طرح چمکتی رہے۔",
+            "میری دعاؤں میں ہمیشہ آپ کا نام رہے گا۔",
+            "وہ بچپن کی لڑائیاں، وہ ریموٹ کے لیے جھگڑے... بہت یاد آئیں گے۔",
+            "اب گھر تھوڑا خاموش ہو جائے گا، اور مجھے اپنا کمرہ (شاید) پورا مل جائے گا۔",
+            "لیکن آپ کے بغیر یہ گھر 'گھر' نہیں لگے گا۔",
+            "سدرہ، کبھی بھی ضرورت ہو تو یاد رکھنا، آپ کا بھائی صرف ایک کال کی دوری پر ہے۔",
+            "عثمان بھائی، میری بہن کا خیال رکھیے گا، یہ ہماری جان ہے۔ ❤️",
+            "دعا ہے کہ آپ دونوں کی زندگی میں کبھی کوئی غم نہ آئے۔",
+            "آپ کی مسکراہٹ ہمیشہ ایسے ہی برقرار رہے جیسے آج ہے۔",
+            "شادی مبارک ہو میری پیاری بہن اور پیارے بھائی!",
+            "اللہ آپ کے رزق میں اور خوشیوں میں برکت دے۔",
+            "دنیا کی تمام نعمتیں اللہ آپ کے قدموں میں ڈال دے۔",
+            "سدرہ، اب ڈاکٹر بن کر عثمان بھائی کا ہی علاج نہ کرتی رہنا! 🩺",
+            "آپ دونوں کا ساتھ حج اور عمرے تک جائے، ان شاء اللہ۔",
+            "میری طرف سے آپ کو بہت ساری دعائیں اور ڈھیر سارا پیار۔",
+            "گھر کی رونق اب عثمان بھائی کے گھر منتقل ہو رہی ہے۔",
+            "عثمان بھائی، سدرہ کو گھمانے پھرانے میں کنجوسی نہ کیجیے گا! 🚗",
+            "آپ کی زندگی کا ہر دن عید کی طرح خوشیوں بھرا ہو۔",
+            "میں ہمیشہ اللہ سے آپ کی سلامتی مانگوں گا۔",
+            "کاش بچپن کے وہ دن کبھی ختم نہ ہوتے...",
+            "لیکن نئی زندگی کے اس سفر کے لیے میں بہت پرجوش ہوں!",
+            "آپ دونوں ایک دوسرے کی طاقت بننا، کمزوری نہیں۔",
+            "سدرہ، یاد ہے جب ہم بارش میں چھت پر بھاگتے تھے؟",
+            "ایبٹ آباد کی وہ ٹھنڈی ہوائیں اب آپ کو بہت یاد کریں گی۔",
+            "لیکن عثمان بھائی کی محبت ان ہواؤں سے زیادہ گرم جوش ہوگی۔",
+            "دعا ہے کہ آپ کے آنسو صرف خوشی کے ہوں۔",
+            "آپ دونوں کی جوڑی کو اللہ نظرِ بد سے بچائے۔ آمین۔",
+            "بھائی کی طرف سے ایک نصیحت: ہمیشہ ایک دوسرے کا مان رکھنا۔",
+            "محبت میں تھوڑی نوک جھوک تو ہوتی ہے، بس دل صاف رکھنا۔",
+            "سدرہ، آپ میرے لیے ہمیشہ وہی بہن رہو گی، چاہے کتنی ہی بڑی ڈاکٹر بن جاؤ۔",
+            "عثمان بھائی، آپ اب میرے صرف بہنوئی نہیں، بھائی بھی ہیں۔",
+            "خوش رہیں، آباد رہیں اور ہمیں بھی یاد رکھیں۔",
+            "آپ کی زندگی پھولوں کی طرح مہکتی رہے۔ 🌸",
+            "ابراہیم طارق کی دعائیں ہمیشہ آپ کے ساتھ ہیں۔",
+            "سدرہ اور عثمان بھائی، یہ سفر تو بس آغاز ہے...",
+            "کیا آپ اپنے فائنل سرپرائز کے لیے تیار ہیں؟"
+        ];
+
+        let currentStep = -1;
+
+        function handleFlow() {
+            const textElement = document.getElementById('display-text');
+            const btn = document.getElementById('main-btn');
+            
+            textElement.classList.add('hidden');
+
+            setTimeout(() => {
+                currentStep++;
+                
+                if (currentStep < steps.length) {
+                    textElement.innerText = steps[currentStep];
+                    btn.innerText = `Next ➔ (${currentStep + 1}/${steps.length})`;
+                    textElement.classList.remove('hidden');
+                } else {
+                    const phone = "923129556778"; // Changed to international format without 0
+                    const msg = encodeURIComponent("Dear Ibrahim Tariq, I just read through your 50 beautiful wedding wishes for Mr. Usman & Dr. Sidra Tariq! It was a very emotional and lovely experience. Thank you! ❤️✨");
+                    window.location.href = `https://wa.me/${phone}?text=${msg}`;
+                }
+            }, 600);
+        }
+    </script>
+</body>
+</html>
